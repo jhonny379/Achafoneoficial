@@ -1,0 +1,362 @@
+/* Estilos Gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #121212;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-image: radial-gradient(circle at 10% 20%, rgba(0, 150, 136, 0.2) 0%, rgba(0, 0, 0, 0) 80%);
+}
+
+.app-container {
+    width: 100%;
+    max-width: 500px;
+    background-color: #1e1e1e;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    border: 1px solid rgba(0, 150, 136, 0.3);
+}
+
+/* Cabeçalho */
+.app-header {
+    background-color: #009688;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.app-header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+    animation: pulse 8s infinite;
+}
+
+.app-header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.8;
+    position: relative;
+    z-index: 1;
+}
+
+/* Área de Busca */
+.search-container {
+    padding: 25px 20px;
+    background-color: #252525;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #009688;
+}
+
+#phone-number {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    border: 2px solid rgba(0, 150, 136, 0.3);
+    background-color: #333;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+#phone-number:focus {
+    outline: none;
+    border-color: #009688;
+    box-shadow: 0 0 0 2px rgba(0, 150, 136, 0.2);
+}
+
+#phone-number::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#search-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #009688;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+#search-btn:hover {
+    background-color: #00796b;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 121, 107, 0.4);
+}
+
+#search-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 5px rgba(0, 121, 107, 0.4);
+}
+
+/* Área de Carregamento */
+.loading-container {
+    padding: 30px 20px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.radar {
+    width: 150px;
+    height: 150px;
+    background-color: rgba(0, 150, 136, 0.1);
+    border-radius: 50%;
+    margin-bottom: 20px;
+    position: relative;
+    border: 2px solid rgba(0, 150, 136, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.radar::before {
+    content: '';
+    position: absolute;
+    width: 70%;
+    height: 70%;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 150, 136, 0.5);
+}
+
+.radar::after {
+    content: '';
+    position: absolute;
+    width: 40%;
+    height: 40%;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 150, 136, 0.5);
+}
+
+.radar-beam {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    background: linear-gradient(90deg, rgba(0, 150, 136, 0.8) 0%, rgba(0, 150, 136, 0) 100%);
+    border-radius: 100% 0 0 0;
+    transform-origin: bottom right;
+    animation: rotate 3s linear infinite;
+}
+
+.loading-text {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #009688;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: #333;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background-color: #009688;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.status-text {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Área de Resultados */
+.results-container {
+    padding: 25px 20px;
+    display: none;
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: #009688;
+}
+
+.result-header i {
+    font-size: 24px;
+}
+
+.result-card {
+    background-color: #252525;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(0, 150, 136, 0.2);
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.result-item:last-child {
+    border-bottom: none;
+}
+
+.label {
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.value {
+    color: #fff;
+    font-family: 'Courier New', monospace;
+}
+
+.value.blurred {
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.value.blurred i {
+    color: #ff5722;
+    margin-left: 5px;
+    font-size: 12px;
+}
+
+.alert-box {
+    background-color: rgba(255, 87, 34, 0.1);
+    border-left: 4px solid #ff5722;
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.alert-box i {
+    color: #ff5722;
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.alert-box p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.highlight {
+    color: #ff5722;
+    font-weight: bold;
+}
+
+#new-search-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: #333;
+    color: white;
+    border: 1px solid rgba(0, 150, 136, 0.3);
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#new-search-btn:hover {
+    background-color: #444;
+}
+
+/* Animações */
+@keyframes pulse {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsividade */
+@media (max-width: 480px) {
+    .app-container {
+        border-radius: 0;
+        height: 100vh;
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .app-header {
+        padding: 15px;
+    }
+    
+    .app-header h1 {
+        font-size: 24px;
+    }
+    
+    .search-container, 
+    .loading-container, 
+    .results-container {
+        padding: 15px;
+    }
+    
+    .radar {
+        width: 120px;
+        height: 120px;
+    }
+}
